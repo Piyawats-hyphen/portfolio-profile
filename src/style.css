@@ -84,17 +84,28 @@ main, .foot, .topbar { position: relative; z-index: 2; }
 .hero > .term { grid-area: term; }
 .hero.no-graph { grid-template-areas: "text text" "term term"; }
 
-/* skill graph (src/graph.js) */
-.hero-graph { grid-area: graph; position: relative; height: min(62vh, 600px); min-height: 360px; }
-.hero-graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
-.hero-graph canvas.is-pointer { cursor: pointer; }
-.hero-graph canvas.is-dragging { cursor: grabbing; }
+/* skill graph column (the graph is drawn on .scene3d, src/graph.js) */
+.hero-graph { grid-area: graph; position: relative; height: min(62vh, 600px); min-height: 360px; cursor: grab; touch-action: pan-y; user-select: none; }
+.hero-graph.is-pointer { cursor: pointer; }
+.hero-graph.is-dragging { cursor: grabbing; }
+.scene3d { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.scene3d canvas { display: block; width: 100%; height: 100%; }
 .graph-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .graph-label { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px/1 var(--mono); color: var(--c, var(--frost)); text-shadow: 0 1px 8px rgba(7, 15, 29, .95), 0 0 2px rgba(7, 15, 29, .95); transition: opacity .2s; }
 .graph-label.is-project { color: var(--frost); font: 700 13px/1 var(--font); }
 .graph-tip { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; padding: 7px 12px; border-radius: 999px; font: 13px var(--mono); color: var(--frost); background: rgba(16, 33, 61, .95); border: 1px solid #2c4a76; }
 .graph-tip[hidden] { display: none; }
 .graph-hint { position: absolute; right: 0; bottom: 0; font: 12px var(--mono); color: var(--ash); pointer-events: none; }
+
+/* intro (src/graph.js) */
+html.intro-lock { overflow: hidden; }
+html.intro-lock .graph-hint { opacity: 0; }
+.graph-hint { transition: opacity .6s; }
+.intro { position: fixed; inset: 0; z-index: 60; pointer-events: none; transition: opacity .6s; }
+.intro.is-out { opacity: 0; }
+.intro-sub { position: absolute; left: 50%; top: 79%; transform: translate(-50%, 12px); opacity: 0; white-space: nowrap; font: 600 clamp(13px, 1.5vw, 19px) var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--frost); transition: opacity .7s, transform .7s; }
+.intro-sub.is-on { opacity: 1; transform: translate(-50%, 0); }
+.intro-skip { position: absolute; right: 24px; bottom: 24px; pointer-events: auto; }
 .hero-company { display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 15px; margin-bottom: 22px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
 .hero-name { font-size: clamp(56px, 8.2vw, 136px); line-height: .88; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.025em; }

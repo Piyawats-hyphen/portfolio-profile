@@ -6,12 +6,13 @@ import { Flip } from "gsap/Flip";
 gsap.registerPlugin(ScrollTrigger, Flip);
 
 /*
-  Motion rules for this page (the previous 3D version made people feel sick):
-  - the background never moves; no camera, no parallax, no smooth-scroll inertia
-  - nothing loops forever
-  - the only scroll-linked motion is each highlight screenshot settling flat as it arrives
-  - everything else happens once, or in answer to a click
-  - the hero skill graph (src/graph.js) builds once, then moves only while the visitor drags it
+  Motion on this page. The owner lifted the earlier calm-motion rules ("everything is freestyle"), so:
+  - src/graph.js draws a full-screen 3D stage behind the page: a once-per-visit intro (particles spell the
+    name, then explode into the skill graph), then the graph follows the sections as you scroll
+  - the hero load-in below plays when the intro hands over (or at once when there is no intro)
+  - each highlight screenshot settles flat as it arrives; the pipeline runs once when it comes into view
+  - prefers-reduced-motion still gets a still page: no intro, no spin, no load-in
+  History: an earlier 3D version made people feel sick, which is why the intro is skippable and short.
 */
 
 const D = window.PORTFOLIO;
@@ -113,7 +114,7 @@ highlights.forEach((p) => {
     $$(".thumb", thumbs).forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
   }
 
-  shows.append(el("article", { class: "show" }, [
+  shows.append(el("article", { class: "show", "data-id": p.id }, [
     el("header", { class: "show-head" }, [
       el("p", { class: "show-cat", text: D.CATEGORIES[p.category] }),
       el("h3", { class: "show-name", text: p.name }),
@@ -316,12 +317,15 @@ function runPipeline() {
   });
 }
 
+let heroTl = null;
+
 if (reduced) {
   document.documentElement.classList.add("static");
 } else {
-  // 1. Load-in: the one orchestrated moment on the page.
+  // 1. Load-in: plays when the intro hands over (see "3D stage" at the end of this file).
   gsap.set([...termLines, ".term-idle"], { visibility: "hidden" });
-  const tl = gsap.timeline({ delay: .15 });
+  heroTl = gsap.timeline({ paused: true });
+  const tl = heroTl;
   tl.from(heroChars, { yPercent: 110, opacity: 0, duration: .9, stagger: .025, ease: "power4.out" })
     .from([".hero-company", ".hero-title", ".hero-intro", ".hero-actions"], { y: 20, opacity: 0, duration: .6, stagger: .07, ease: "power2.out" }, "-=.55")
     .from(".term", { y: 30, opacity: 0, duration: .7, ease: "power3.out" }, "-=.5")
@@ -345,12 +349,30 @@ if (reduced) {
 const h = location.hash.match(/^#p=([\w-]+)/);
 if (h) openDetail(h[1], true);
 
-/* ---------- hero skill graph: Three.js loads after the page is up ---------- */
+/* ---------- 3D stage: Three.js loads after the page is up ---------- */
 const graphBox = $("#graph");
 const noGraph = () => { graphBox.remove(); $("#hero").classList.add("no-graph"); };
+let heroPlayed = false;
+const playHero = () => { if (heroPlayed) return; heroPlayed = true; if (heroTl) heroTl.play(); };
+let introSeen = false;
+try { introSeen = sessionStorage.getItem("intro-seen") === "1"; } catch { /* storage blocked */ }
+let intro = !reduced && !introSeen && !location.hash; // links to a section or project skip the intro
+// If the 3D code is slow to arrive, show the page without the intro.
+const introTimeout = setTimeout(() => { intro = false; playHero(); }, intro ? 3000 : 0);
 import("./graph.js")
   .then((m) => {
-    const ok = m.initGraph(graphBox, { projects, skills: D.skills }, { reduced, onSkill: filterBySkill, onProject: (id) => openDetail(id) });
-    if (!ok) noGraph();
+    clearTimeout(introTimeout);
+    const stage = m.initStage($("#scene3d"), { projects, skills: D.skills }, {
+      reduced, intro, name: P.name, subtitle: P.title,
+      spacer: graphBox,
+      sections: { hero: $("#hero"), skills: $("#skills"), timeline: $("#timeline") },
+      shows: $$(".show"),
+      onSkill: filterBySkill,
+      onProject: (id) => openDetail(id),
+      onReveal: playHero
+    });
+    if (!stage) { noGraph(); playHero(); return; }
+    if (intro) { try { sessionStorage.setItem("intro-seen", "1"); } catch { /* storage blocked */ } }
+    else playHero();
   })
-  .catch(noGraph);
+  .catch(() => { clearTimeout(introTimeout); noGraph(); playHero(); });

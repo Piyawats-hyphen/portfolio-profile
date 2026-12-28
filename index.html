@@ -20,6 +20,9 @@
 <!-- Static background: blueprint dots and one warm glow. Nothing here moves. -->
 <div class="bg" aria-hidden="true"></div>
 
+<!-- Full-screen 3D stage: intro, skill graph and particles (src/graph.js). Covers .bg when WebGL works. -->
+<div class="scene3d" id="scene3d" aria-hidden="true"></div>
+
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" data-bind="name"></a>
   <nav aria-label="Sections">
@@ -47,9 +50,10 @@
       </div>
     </div>
 
-    <!-- Skill graph: builds once on load, then moves only while dragged (src/graph.js).
+    <!-- Skill graph column: the graph itself is drawn on the full-screen stage behind the page;
+         this box marks where it sits in the hero and takes the drag, hover and click.
          Hidden from screen readers: the Skills section and project cards offer the same links. -->
-    <div class="hero-graph" id="graph" aria-hidden="true"></div>
+    <div class="hero-graph" id="graph" aria-hidden="true"><p class="graph-hint">drag to rotate &middot; click a node</p></div>
 
     <!-- Terminal: the proof numbers, typed once on load -->
     <figure class="term" aria-label="Track record">
