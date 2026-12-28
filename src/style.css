@@ -77,8 +77,24 @@ main, .foot, .topbar { position: relative; z-index: 2; }
 /* ---------- hero ---------- */
 .hero {
   min-height: 100vh; padding: 130px var(--pad) 80px;
-  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 56px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 48px 56px; align-items: center;
+  grid-template-areas: "text graph" "term term";
 }
+.hero-text { grid-area: text; }
+.hero > .term { grid-area: term; }
+.hero.no-graph { grid-template-areas: "text text" "term term"; }
+
+/* skill graph (src/graph.js) */
+.hero-graph { grid-area: graph; position: relative; height: min(62vh, 600px); min-height: 360px; }
+.hero-graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.hero-graph canvas.is-pointer { cursor: pointer; }
+.hero-graph canvas.is-dragging { cursor: grabbing; }
+.graph-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.graph-label { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px/1 var(--mono); color: var(--c, var(--frost)); text-shadow: 0 1px 8px rgba(7, 15, 29, .95), 0 0 2px rgba(7, 15, 29, .95); transition: opacity .2s; }
+.graph-label.is-project { color: var(--frost); font: 700 13px/1 var(--font); }
+.graph-tip { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; padding: 7px 12px; border-radius: 999px; font: 13px var(--mono); color: var(--frost); background: rgba(16, 33, 61, .95); border: 1px solid #2c4a76; }
+.graph-tip[hidden] { display: none; }
+.graph-hint { position: absolute; right: 0; bottom: 0; font: 12px var(--mono); color: var(--ash); pointer-events: none; }
 .hero-company { display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 15px; margin-bottom: 22px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
 .hero-name { font-size: clamp(56px, 8.2vw, 136px); line-height: .88; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.025em; }
@@ -103,6 +119,9 @@ main, .foot, .topbar { position: relative; z-index: 2; }
 .term-num { display: inline-block; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; font-weight: 900; font-variation-settings: "wdth" 122; background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .term-unit { font-size: 20px; font-weight: 750; color: var(--frost); }
 .term-label { flex-basis: 100%; font-size: 15px; line-height: 1.45; color: var(--ash); }
+.term-idle { grid-column: 1 / -1; }
+@media (min-width: 1400px) { .hero .term-body { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; } .hero .term-cmd { font-size: 13px; } }
+@media (min-width: 761px) and (max-width: 1399px) { .hero .term-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; } }
 .caret { display: inline-block; width: 9px; height: 18px; background: var(--molten); vertical-align: middle; animation: blink 1s steps(1) 6; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -262,7 +281,9 @@ dialog::backdrop { background: rgba(3, 7, 15, .85); }
 @media (max-width: 980px) {
   .topbar nav { display: none; }
   .topbar .btn { margin-left: auto; }
-  .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 120px; min-height: 0; }
+  .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 120px; min-height: 0; grid-template-areas: "text" "graph" "term"; }
+  .hero.no-graph { grid-template-areas: "text" "term"; }
+  .hero-graph { height: 400px; min-height: 0; }
   .show-sub { flex-direction: column; align-items: flex-start; gap: 14px; }
   .show-role { align-items: flex-start; }
   .show-foot { flex-direction: column; }
@@ -285,6 +306,7 @@ dialog::backdrop { background: rgba(3, 7, 15, .85); }
   .detail { padding: 16px; }
   .thumb { width: 84px; }
   .term-body { padding: 20px 18px; }
+  .hero-graph { height: 330px; }
   .term-cmd { font-size: 12.5px; }
   .contact-list { flex-direction: column; align-items: center; }
 }

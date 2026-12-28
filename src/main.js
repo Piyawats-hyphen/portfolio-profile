@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger, Flip);
   - nothing loops forever
   - the only scroll-linked motion is each highlight screenshot settling flat as it arrives
   - everything else happens once, or in answer to a click
+  - the hero skill graph (src/graph.js) builds once, then moves only while the visitor drags it
 */
 
 const D = window.PORTFOLIO;
@@ -343,3 +344,13 @@ if (reduced) {
 
 const h = location.hash.match(/^#p=([\w-]+)/);
 if (h) openDetail(h[1], true);
+
+/* ---------- hero skill graph: Three.js loads after the page is up ---------- */
+const graphBox = $("#graph");
+const noGraph = () => { graphBox.remove(); $("#hero").classList.add("no-graph"); };
+import("./graph.js")
+  .then((m) => {
+    const ok = m.initGraph(graphBox, { projects, skills: D.skills }, { reduced, onSkill: filterBySkill, onProject: (id) => openDetail(id) });
+    if (!ok) noGraph();
+  })
+  .catch(noGraph);
