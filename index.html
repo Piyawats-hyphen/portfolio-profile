@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piyawat Saelim | AI Engineer &amp; Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Piyawat Saelim: AI agents, digital twins and business apps, mostly built solo, for a steel manufacturer.">
+<meta property="og:title" content="Piyawat Saelim | AI Engineer & Full-Stack Developer">
+<meta property="og:description" content="AI agents, digital twins and business apps, mostly built solo, from code to infrastructure.">
+<meta property="og:image" content="img/thoth-chat.jpg">
+<meta name="theme-color" content="#070f1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<!-- Static background: blueprint dots and one warm glow. Nothing here moves. -->
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" data-bind="name"></a>
+  <nav aria-label="Sections">
+    <a href="#work">Highlights</a>
+    <a href="#projects">All projects</a>
+    <a href="#process">How I work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-heat btn-small" data-bind-href="resumePdf" download>Download resume</a>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <p class="hero-company"><span class="live-dot"></span><span data-bind="company"></span></p>
+      <h1 class="hero-name" id="hero-name" data-bind="name"></h1>
+      <p class="hero-title" data-bind="title"></p>
+      <p class="hero-intro" data-bind="intro"></p>
+      <div class="hero-actions">
+        <a class="btn btn-heat" href="#work">See my work</a>
+        <a class="btn btn-line" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <!-- Terminal: the proof numbers, typed once on load -->
+    <figure class="term" aria-label="Track record">
+      <div class="term-bar"><i></i><i></i><i></i><span>piyawat@sys: ~/shipped</span></div>
+      <ol class="term-body" id="term"></ol>
+    </figure>
+  </section>
+
+  <!-- ============ Highlights ============ -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <header class="section-head">
+      <h2 id="work-h">Highlights</h2>
+      <p>Six systems I designed, built and deployed. Click a screenshot for the full story.</p>
+    </header>
+    <div class="shows" id="shows"></div>
+  </section>
+
+  <!-- ============ All projects ============ -->
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <header class="section-head">
+      <h2 id="projects-h">All projects</h2>
+      <p>Filter by area, search, or pick a skill further down.</p>
+    </header>
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="Filter by area" id="tabs"></div>
+      <label class="search">
+        <span class="visually-hidden">Search projects</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+        <input type="search" id="search" placeholder="Search, e.g. Bedrock" autocomplete="off">
+      </label>
+    </div>
+    <p class="active-filter" id="active-filter" hidden></p>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden>No project matches. Clear the search or pick another area.</p>
+  </section>
+
+  <!-- ============ Process as a CI pipeline ============ -->
+  <section class="section" id="process" aria-labelledby="process-h">
+    <header class="section-head">
+      <h2 id="process-h">How I build with AI</h2>
+      <p>Solo, from the first spec to the server. Every project runs the same pipeline.</p>
+    </header>
+    <div class="pipe" id="pipe">
+      <div class="pipe-head"><span class="pipe-badge" id="pipe-badge">passed</span><span>Pipeline for every project</span></div>
+      <ol class="pipe-stages" id="pipe-stages"></ol>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <header class="section-head">
+      <h2 id="skills-h">Skills</h2>
+      <p>The number is how many projects use it. Click a skill to see them.</p>
+    </header>
+    <div class="skills" id="skills-list"></div>
+  </section>
+
+  <!-- ============ Timeline ============ -->
+  <section class="section" id="timeline" aria-labelledby="timeline-h">
+    <header class="section-head">
+      <h2 id="timeline-h">Timeline</h2>
+      <p>When each project started, newest first.</p>
+    </header>
+    <ol class="timeline" id="timeline-list"></ol>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <img class="contact-photo" src="person.jpeg" alt="Piyawat Saelim" width="400" height="400">
+    <h2 id="contact-h" class="contact-big"><span>Let's build</span><span>something.</span></h2>
+    <a class="contact-mail" data-bind-href="mailto" data-bind="email"></a>
+    <ul class="contact-list">
+      <li><a data-bind-href="tel" data-bind="phone"></a></li>
+      <li><a data-bind-href="linkedin" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><span data-bind="location"></span></li>
+    </ul>
+    <a class="btn btn-heat" data-bind-href="resumePdf" download>Download resume (PDF)</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-bind="name"></span>
+  <span>Built with Kiro, Vite and GSAP. Updated December 2026.</span>
+</footer>
+
+<!-- ============ Project detail ============ -->
+<dialog id="detail" aria-labelledby="d-name">
+  <article class="detail">
+    <button type="button" class="icon-btn close" id="d-close" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+    <div class="gallery">
+      <div class="frame frame-lg">
+        <div class="frame-bar"><i></i><i></i><i></i><span class="frame-url" id="d-url"></span></div>
+        <div class="frame-body" id="d-main"></div>
+      </div>
+      <p class="gallery-caption" id="d-caption"></p>
+      <div class="thumbs" id="d-thumbs"></div>
+    </div>
+    <div class="detail-body">
+      <header>
+        <p class="detail-cat" id="d-cat"></p>
+        <h3 id="d-name"></h3>
+        <p class="detail-meta"><span id="d-role"></span><span id="d-period"></span></p>
+      </header>
+      <dl class="facts" id="d-facts"></dl>
+      <div class="detail-cols">
+        <div>
+          <h4>Why it was needed</h4>
+          <p id="d-problem"></p>
+          <h4>What I built</h4>
+          <ul class="built" id="d-built"></ul>
+        </div>
+        <div>
+          <h4>Tech</h4>
+          <ul class="chips" id="d-stack"></ul>
+        </div>
+      </div>
+    </div>
+    <footer class="detail-nav">
+      <button type="button" class="btn btn-line" id="d-prev">Previous</button>
+      <span id="d-count"></span>
+      <button type="button" class="btn btn-line" id="d-next">Next</button>
+    </footer>
+  </article>
+</dialog>
+
+<!-- Content (edit public/data.js) -->
+<script src="./data.js"></script>
+<script src="./covers.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
