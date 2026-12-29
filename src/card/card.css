@@ -1,0 +1,128 @@
+/* Pop-up card controls (src/card/app.js). The rest of the paper-world styles are in unfold.css. */
+.c-bar { position: absolute; right: 22px; bottom: 22px; display: flex; gap: 10px; pointer-events: auto; }
+.c-bar .exp-btn[hidden] { display: none; }
+/* the first thing the visitor does: start the opening and its music. The whole page is the button. */
+.c-start {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 24px;
+  border: 0; border-radius: 0; appearance: none; -webkit-tap-highlight-color: transparent;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--u-paper); pointer-events: auto; cursor: pointer;
+  /* darkest behind the words, so the print under them does not cross the letters */
+  background: radial-gradient(ellipse 52% 42% at 50% 50%, rgba(5, 3, 2, .6), rgba(5, 3, 2, 0) 100%), rgba(5, 3, 2, .64);
+  text-shadow: 0 2px 26px rgba(0, 0, 0, .7);
+}
+.c-start[hidden] { display: none; }
+.c-start-in { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 900px; }
+.c-start-title { font: italic 400 clamp(54px, 9.5vw, 140px)/.92 var(--u-serif); letter-spacing: -.02em; transition: color .2s; }
+.c-start:hover .c-start-title { color: #fff; }
+.c-start:focus-visible { outline: none; }
+.c-start:focus-visible .c-start-title {
+  text-decoration: underline; text-decoration-color: var(--u-accent); text-decoration-thickness: 3px; text-underline-offset: .12em;
+}
+.c-start-sound { display: flex; align-items: center; gap: 12px; font: italic 400 clamp(18px, 2vw, 26px)/1.3 var(--u-serif); }
+.c-start-sound svg { flex: none; width: 1.6em; height: 1.6em; }
+.c-start-note { font: 500 11px/1.7 var(--u-mono); letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
+/* the speaker's waves beat, so the eye finds the line about sound */
+.c-wave { animation: c-wave 1.4s ease-in-out infinite; }
+.c-wave + .c-wave { animation-delay: .2s; }
+@keyframes c-wave { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+/* sound: the volume slider and the Sound button, top right, above everything, the start page too */
+.c-audio { position: absolute; right: 22px; top: 20px; z-index: 2; display: flex; align-items: stretch; gap: 8px; pointer-events: auto; }
+.c-audio .exp-sound { position: static; }
+.c-volume {
+  display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--u-paper); cursor: pointer;
+  background: rgba(20, 22, 28, .55); border: 1px solid rgba(244, 239, 230, .28); border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+.c-volume svg { flex: none; width: 18px; height: 18px; }
+.c-volume input { -webkit-appearance: none; appearance: none; width: 96px; height: 28px; margin: 0; background: none; cursor: pointer; }
+.c-volume input:focus { outline: none; }
+.c-volume input:focus-visible { outline: 2px solid var(--u-accent); outline-offset: 3px; }
+.c-volume input::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--u-paper) var(--v, 100%), rgba(244, 239, 230, .3) var(--v, 100%));
+}
+.c-volume input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5.5px; border: 0; border-radius: 50%; background: var(--u-paper);
+}
+.c-volume input::-moz-range-track { height: 2px; border-radius: 1px; background: rgba(244, 239, 230, .3); }
+.c-volume input::-moz-range-progress { height: 2px; border-radius: 1px; background: var(--u-paper); }
+.c-volume input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--u-paper); }
+/* the text version link stays on top of the start page when a keyboard reaches it */
+.exp-ui .j-text { z-index: 3; }
+/* the film frame: black bars and the black between shots, above the picture, below the buttons */
+.c-bars { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.c-bars i { position: absolute; left: 0; right: 0; height: 0; background: #000; }
+.c-bars i:first-child { top: 0; }
+.c-bars i:last-child { bottom: 0; }
+.c-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 1; }
+/* the title on the heaviest hit */
+.c-title {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  color: var(--u-paper); text-shadow: 0 2px 30px rgba(0, 0, 0, .65), 0 1px 3px rgba(0, 0, 0, .5);
+  /* the picture dims a little behind the title, so the resume printed on the wall does not fight it */
+  background: radial-gradient(ellipse 46% 30% at 50% 50%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 100%);
+}
+.c-title-name { margin: 0; font: 500 clamp(42px, 7.2vw, 118px)/.95 var(--u-serif); letter-spacing: -.025em; }
+.c-title-job { margin: 18px 0 0; font: 500 clamp(10px, 1.05vw, 15px)/1.4 var(--u-mono); letter-spacing: .34em; text-transform: uppercase; }
+/* the walk (tour.js): the stop rail's dots, and what to do at the end */
+.c-rail .j-dot { display: block; }
+/* the walk's cue: big in the middle for a few seconds after the film, then the small one */
+.c-cue-big {
+  position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center;
+  color: var(--u-paper); text-shadow: 0 2px 26px rgba(0, 0, 0, .7), 0 1px 3px rgba(0, 0, 0, .5);
+  background: radial-gradient(ellipse 52% 36% at 50% 50%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 100%);
+  opacity: 0; transition: opacity .5s ease;
+}
+.c-cue-big.on { opacity: 1; }
+.c-cue-big[hidden] { display: none; }
+.c-cue-big-text { padding: 0 20px; font: italic 400 clamp(46px, 8vw, 120px)/.95 var(--u-serif); letter-spacing: -.02em; }
+.c-cue-icon { position: relative; display: block; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .6)); }
+/* a mouse whose wheel rolls down */
+.c-cue-mouse { width: 30px; height: 48px; border: 2px solid currentColor; border-radius: 15px; }
+.c-cue-mouse i { position: absolute; left: 50%; top: 9px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: currentColor; animation: c-wheel 1.5s ease-in-out infinite; }
+@keyframes c-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(15px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+/* a fingertip sliding up */
+.c-cue-finger { width: 26px; height: 62px; }
+.c-cue-finger i { position: absolute; left: 0; bottom: 0; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; animation: c-swipe 1.5s ease-in-out infinite; }
+@keyframes c-swipe { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(-40px); opacity: 0; } 100% { transform: translateY(-40px); opacity: 0; } }
+/* the small cue that stays: bigger than the paper world's own */
+.j-cue { font-size: 23px; }
+.j-cue span::after { height: 44px; margin-top: 12px; }
+.c-end {
+  position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  color: var(--u-paper); font: italic 400 19px/1.3 var(--u-serif); text-shadow: 0 1px 10px rgba(0, 0, 0, .85);
+}
+.c-end[hidden] { display: none; }
+.c-end span:last-child { font: 500 11px/1.4 var(--u-mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+/* the reader: its hint sits above the page, and goes once the page moves */
+.c-read-hint { top: 22px; bottom: auto; transition: opacity .5s; }
+.c-read-hint.gone { opacity: 0; }
+/* below about 1100 px the hint would run under the sound controls: it moves below them */
+@media (max-width: 1100px) { .c-read-hint { top: 72px; } }
+.c-bar a.exp-btn { display: inline-block; text-decoration: none; }
+/* the contact card at the end of the walk */
+.c-contact .j-title { margin-top: 2px; }
+.c-contact .j-meta { color: var(--u-soft); }
+.c-contact-actions { justify-content: flex-start; margin-top: 18px; }
+.c-contact-actions .j-ink { margin-top: 0; cursor: pointer; }
+.c-contact-actions .j-more { margin-top: 0; }
+@media (max-aspect-ratio: 4/5) {
+  .c-end { bottom: auto; top: 72px; padding: 0 16px; font-size: 17px; }
+  .c-read-hint { top: 72px; }
+  .c-contact .j-portrait { width: 72px; }
+  /* the notes stop above the button bar */
+  .j-card.c-note, .j-card.c-contact { bottom: 64px; max-height: calc(50vh - 52px); }
+}
+@media (max-aspect-ratio: 4/5) {
+  .c-bar { right: 12px; bottom: 12px; left: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  /* a label never breaks; a button that does not fit goes to its own row */
+  .c-bar .exp-btn { white-space: nowrap; }
+  .c-volume input { width: 72px; }
+  /* the top row belongs to the sound controls; the walk's cue sits on the message line below */
+  .j-cue { top: 72px; font-size: 20px; }
+  .j-cue span::after { height: 36px; }
+}

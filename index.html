@@ -1,182 +1,197 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="exp">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // UNFOLD: a plain resume on a desk folds itself into a paper world, and the page scroll walks
+  // through it. Reduced motion opens the text version (the folio below) directly.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("exp");
+</script>
 <title>Piyawat Saelim | AI Engineer &amp; Full-Stack Developer</title>
 <meta name="description" content="Portfolio of Piyawat Saelim: AI agents, digital twins and business apps, mostly built solo, for a steel manufacturer.">
 <meta property="og:title" content="Piyawat Saelim | AI Engineer & Full-Stack Developer">
 <meta property="og:description" content="AI agents, digital twins and business apps, mostly built solo, from code to infrastructure.">
 <meta property="og:image" content="img/thoth-chat.jpg">
-<meta name="theme-color" content="#070f1d">
+<meta name="theme-color" content="#f4efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<a class="skip" href="#work">Skip to work</a>
+<!-- ============ UNFOLD: the paper world (src/unfold). The folio below is the text version. ============ -->
+<div class="exp-root" id="exp">
+  <canvas class="exp-canvas" id="exp-canvas" tabindex="0" role="img"
+          aria-label="A paper resume on a dark desk folds itself into a paper world. Scroll to walk through it: each building is a project."></canvas>
+  <div class="exp-ui">
+    <a class="j-text" href="#top" id="exp-text">Text version</a>
+    <button type="button" class="exp-btn exp-sound" id="exp-sound" aria-pressed="false">Sound off</button>
+    <div class="j-cards" id="j-cards"></div>
+    <nav class="j-rail" id="j-rail" aria-label="Journey" hidden></nav>
+    <p class="j-cue" id="j-cue" hidden><span>Scroll to follow the line</span></p>
+    <p class="j-tip" id="j-tip" hidden></p>
+    <p class="visually-hidden" aria-live="polite" id="exp-live"></p>
+  </div>
+</div>
+<div class="j-space" id="j-space" aria-hidden="true"></div>
 
-<!-- Static background: blueprint dots and one warm glow. Nothing here moves. -->
-<div class="bg" aria-hidden="true"></div>
+<!-- ============ THE FOLIO: the portfolio as a printed book ============ -->
+<a class="skip" href="#work">Skip to the plates</a>
 
-<!-- Full-screen 3D stage: intro, skill graph and particles (src/graph.js). Covers .bg when WebGL works. -->
-<div class="scene3d" id="scene3d" aria-hidden="true"></div>
-
-<header class="topbar" id="topbar">
-  <a class="brand" href="#top" data-bind="name"></a>
-  <nav aria-label="Sections">
-    <a href="#work">Highlights</a>
-    <a href="#projects">All projects</a>
-    <a href="#process">How I work</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+<header class="mast" id="topbar">
+  <a class="mast-name" href="#top" data-bind="name"></a>
+  <nav class="mast-nav" aria-label="Sections">
+    <a href="#work"><i>I</i>Plates</a>
+    <a href="#projects"><i>II</i>Index</a>
+    <a href="#process"><i>III</i>Method</a>
+    <a href="#skills"><i>IV</i>Skills</a>
+    <a href="#contact"><i>V</i>Letter</a>
   </nav>
-  <a class="btn btn-heat btn-small" data-bind-href="resumePdf" download>Download resume</a>
+  <button type="button" class="mast-link exp-return" id="exp-return" hidden>Paper world</button>
+  <a class="seal-btn" data-bind-href="resumePdf" download>Resume <span>PDF</span></a>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
-  <!-- ============ Hero ============ -->
-  <section class="hero" id="hero">
-    <div class="hero-text">
-      <p class="hero-company"><span class="live-dot"></span><span data-bind="company"></span></p>
-      <h1 class="hero-name" id="hero-name" data-bind="name"></h1>
-      <p class="hero-title" data-bind="title"></p>
-      <p class="hero-intro" data-bind="intro"></p>
-      <div class="hero-actions">
-        <a class="btn btn-heat" href="#work">See my work</a>
-        <a class="btn btn-line" href="#contact">Contact me</a>
+  <!-- ============ Title page ============ -->
+  <section class="title-page" id="hero">
+    <p class="folio-line"><span>A portfolio</span><span data-bind="company"></span><span data-bind="location"></span></p>
+    <h1 class="title-name" id="hero-name" data-bind="name"></h1>
+    <p class="title-role" data-bind="title"></p>
+    <div class="skyline" id="skyline" aria-hidden="true"></div>
+    <div class="title-cols">
+      <p class="title-intro" data-bind="intro"></p>
+      <div class="ledger-wrap">
+        <p class="label">The record</p>
+        <dl class="ledger" id="ledger"></dl>
       </div>
     </div>
-
-    <!-- Skill graph column: the graph itself is drawn on the full-screen stage behind the page;
-         this box marks where it sits in the hero and takes the drag, hover and click.
-         Hidden from screen readers: the Skills section and project cards offer the same links. -->
-    <div class="hero-graph" id="graph" aria-hidden="true"><p class="graph-hint">drag to rotate &middot; click a node</p></div>
-
-    <!-- Terminal: the proof numbers, typed once on load -->
-    <figure class="term" aria-label="Track record">
-      <div class="term-bar"><i></i><i></i><i></i><span>piyawat@sys: ~/shipped</span></div>
-      <ol class="term-body" id="term"></ol>
-    </figure>
+    <div class="title-actions">
+      <a class="ink-btn" href="#work">Turn to the plates</a>
+      <a class="pencil-link" href="#contact">or write to me</a>
+    </div>
   </section>
 
-  <!-- ============ Highlights ============ -->
-  <section class="section" id="work" aria-labelledby="work-h">
-    <header class="section-head">
-      <h2 id="work-h">Highlights</h2>
-      <p>Six systems I designed, built and deployed. Click a screenshot for the full story.</p>
+  <!-- ============ I. Plates ============ -->
+  <section class="chapter" id="work" aria-labelledby="work-h">
+    <header class="chapter-head">
+      <p class="chapter-no">I</p>
+      <h2 id="work-h">Plates</h2>
+      <p class="chapter-note">Six systems I designed, built and deployed. Open a plate for the full story.</p>
     </header>
-    <div class="shows" id="shows"></div>
+    <div class="plates" id="shows"></div>
   </section>
 
-  <!-- ============ All projects ============ -->
-  <section class="section" id="projects" aria-labelledby="projects-h">
-    <header class="section-head">
-      <h2 id="projects-h">All projects</h2>
-      <p>Filter by area, search, or pick a skill further down.</p>
+  <!-- ============ II. Index ============ -->
+  <section class="chapter" id="projects" aria-labelledby="projects-h">
+    <header class="chapter-head">
+      <p class="chapter-no">II</p>
+      <h2 id="projects-h">Index of works</h2>
+      <p class="chapter-note">Every project, by area. Search it, or pick a skill in chapter IV.</p>
     </header>
     <div class="filters">
       <div class="tabs" role="group" aria-label="Filter by area" id="tabs"></div>
       <label class="search">
         <span class="visually-hidden">Search projects</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
         <input type="search" id="search" placeholder="Search, e.g. Bedrock" autocomplete="off">
       </label>
     </div>
     <p class="active-filter" id="active-filter" hidden></p>
-    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="index-head" aria-hidden="true"><span>No.</span><span>Work</span><span>Area</span><span>Role</span><span>Begun</span></div>
+    <ol class="index" id="grid" aria-live="polite"></ol>
     <p class="empty" id="empty" hidden>No project matches. Clear the search or pick another area.</p>
   </section>
 
-  <!-- ============ Process as a CI pipeline ============ -->
-  <section class="section" id="process" aria-labelledby="process-h">
-    <header class="section-head">
-      <h2 id="process-h">How I build with AI</h2>
-      <p>Solo, from the first spec to the server. Every project runs the same pipeline.</p>
+  <!-- ============ III. Method ============ -->
+  <section class="chapter" id="process" aria-labelledby="process-h">
+    <header class="chapter-head">
+      <p class="chapter-no">III</p>
+      <h2 id="process-h">Method</h2>
+      <p class="chapter-note">How I build with AI: solo, from the first spec to the server. Every project goes through the same four steps.</p>
     </header>
-    <div class="pipe" id="pipe">
-      <div class="pipe-head"><span class="pipe-badge" id="pipe-badge">passed</span><span>Pipeline for every project</span></div>
-      <ol class="pipe-stages" id="pipe-stages"></ol>
+    <div class="method" id="pipe">
+      <p class="method-stamp" id="pipe-badge" aria-live="polite">passed</p>
+      <ol class="method-steps" id="pipe-stages"></ol>
     </div>
   </section>
 
-  <!-- ============ Skills ============ -->
-  <section class="section" id="skills" aria-labelledby="skills-h">
-    <header class="section-head">
+  <!-- ============ IV. Skills ============ -->
+  <section class="chapter" id="skills" aria-labelledby="skills-h">
+    <header class="chapter-head">
+      <p class="chapter-no">IV</p>
       <h2 id="skills-h">Skills</h2>
-      <p>The number is how many projects use it. Click a skill to see them.</p>
+      <p class="chapter-note">The small number is how many projects use it. Choose a skill to see them in the index.</p>
     </header>
     <div class="skills" id="skills-list"></div>
   </section>
 
-  <!-- ============ Timeline ============ -->
-  <section class="section" id="timeline" aria-labelledby="timeline-h">
-    <header class="section-head">
-      <h2 id="timeline-h">Timeline</h2>
-      <p>When each project started, newest first.</p>
+  <!-- ============ Chronology ============ -->
+  <section class="chapter" id="timeline" aria-labelledby="timeline-h">
+    <header class="chapter-head">
+      <p class="chapter-no">&sect;</p>
+      <h2 id="timeline-h">Chronology</h2>
+      <p class="chapter-note">When each project began, newest first.</p>
     </header>
-    <ol class="timeline" id="timeline-list"></ol>
+    <ol class="chrono" id="timeline-list"></ol>
   </section>
 
-  <!-- ============ Contact ============ -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <img class="contact-photo" src="person.jpeg" alt="Piyawat Saelim" width="400" height="400">
-    <h2 id="contact-h" class="contact-big"><span>Let's build</span><span>something.</span></h2>
-    <a class="contact-mail" data-bind-href="mailto" data-bind="email"></a>
-    <ul class="contact-list">
-      <li><a data-bind-href="tel" data-bind="phone"></a></li>
-      <li><a data-bind-href="linkedin" rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><span data-bind="location"></span></li>
-    </ul>
-    <a class="btn btn-heat" data-bind-href="resumePdf" download>Download resume (PDF)</a>
+  <!-- ============ V. Letter ============ -->
+  <section class="chapter letter-chapter" id="contact" aria-labelledby="contact-h">
+    <header class="chapter-head">
+      <p class="chapter-no">V</p>
+      <h2 class="visually-hidden">Letter</h2>
+    </header>
+    <div class="letter">
+      <figure class="mounted-photo">
+        <img src="person.jpeg" alt="Piyawat Saelim" width="400" height="400">
+      </figure>
+      <h2 id="contact-h" class="letter-big"><span>Let's build</span> <em>something.</em></h2>
+      <a class="letter-mail" data-bind-href="mailto" data-bind="email"></a>
+      <ul class="letter-list">
+        <li><a data-bind-href="tel" data-bind="phone"></a></li>
+        <li><a data-bind-href="linkedin" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><span data-bind="location"></span></li>
+      </ul>
+      <a class="ink-btn" data-bind-href="resumePdf" download>Download the resume (PDF)</a>
+      <p class="letter-sign" data-bind="name"></p>
+    </div>
   </section>
 </main>
 
-<footer class="foot">
-  <span data-bind="name"></span>
-  <span>Built with Kiro, Vite and GSAP. Updated December 2026.</span>
+<footer class="colophon">
+  <p><span data-bind="name"></span>. Set in Fraunces and JetBrains Mono. Built with Kiro, Vite, GSAP and Three.js. Updated December 2026.</p>
 </footer>
 
-<!-- ============ Project detail ============ -->
+<!-- ============ A plate, opened ============ -->
 <dialog id="detail" aria-labelledby="d-name">
   <article class="detail">
-    <button type="button" class="icon-btn close" id="d-close" aria-label="Close">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
-    </button>
-    <div class="gallery">
-      <div class="frame frame-lg">
-        <div class="frame-bar"><i></i><i></i><i></i><span class="frame-url" id="d-url"></span></div>
-        <div class="frame-body" id="d-main"></div>
+    <button type="button" class="detail-close" id="d-close" aria-label="Close">Close <span aria-hidden="true">&times;</span></button>
+    <header class="detail-head">
+      <p class="label"><span id="d-cat"></span> &middot; <span id="d-url"></span></p>
+      <h3 id="d-name"></h3>
+      <p class="detail-meta"><b id="d-role"></b> <span id="d-period"></span></p>
+    </header>
+    <div class="detail-grid">
+      <div class="gallery">
+        <figure class="mount mount-lg"><div class="mount-body" id="d-main"></div></figure>
+        <p class="gallery-caption" id="d-caption"></p>
+        <div class="thumbs" id="d-thumbs"></div>
       </div>
-      <p class="gallery-caption" id="d-caption"></p>
-      <div class="thumbs" id="d-thumbs"></div>
-    </div>
-    <div class="detail-body">
-      <header>
-        <p class="detail-cat" id="d-cat"></p>
-        <h3 id="d-name"></h3>
-        <p class="detail-meta"><span id="d-role"></span><span id="d-period"></span></p>
-      </header>
-      <dl class="facts" id="d-facts"></dl>
-      <div class="detail-cols">
-        <div>
-          <h4>Why it was needed</h4>
-          <p id="d-problem"></p>
-          <h4>What I built</h4>
-          <ul class="built" id="d-built"></ul>
-        </div>
-        <div>
-          <h4>Tech</h4>
-          <ul class="chips" id="d-stack"></ul>
-        </div>
+      <div class="detail-text">
+        <dl class="facts" id="d-facts"></dl>
+        <h4>Why it was needed</h4>
+        <p id="d-problem"></p>
+        <h4>What I built</h4>
+        <ul class="built" id="d-built"></ul>
+        <h4>Made with</h4>
+        <ul class="made" id="d-stack"></ul>
       </div>
     </div>
     <footer class="detail-nav">
-      <button type="button" class="btn btn-line" id="d-prev">Previous</button>
+      <button type="button" class="pencil-link" id="d-prev">&larr; Previous</button>
       <span id="d-count"></span>
-      <button type="button" class="btn btn-line" id="d-next">Next</button>
+      <button type="button" class="pencil-link" id="d-next">Next &rarr;</button>
     </footer>
   </article>
 </dialog>
